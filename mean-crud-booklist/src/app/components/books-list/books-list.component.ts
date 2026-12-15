@@ -18,4 +18,13 @@ export class BooksListComponent implements OnInit {
       this.Books =res;
     });    
   }
+
+  onDelete(id: any): any {
+    this.crudService.DeleteBook(id)
+      .subscribe(res => {
+        console.log(res)
+        // Reload after the API confirms the delete so the list is up to date
+        location.reload();
+      })
+  }
 }
